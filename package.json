@@ -1,0 +1,16 @@
+{
+  "name": "vip-limo-static-site",
+  "version": "1.0.0",
+  "description": "Static WordPress site export for VIP Limo",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "keywords": ["static", "wordpress", "website"],
+  "author": "",
+  "license": "MIT"
+}
