@@ -18,7 +18,15 @@ function initializeDatabase() {
     image_url TEXT,
     description TEXT,
     available BOOLEAN DEFAULT 1
-  )`);
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating vehicles table:', err);
+      return;
+    }
+    
+    // Insert initial vehicle data after table is created
+    insertInitialVehicleData();
+  });
 
   // Reservations table  
   db.run(`CREATE TABLE IF NOT EXISTS reservations (
@@ -39,8 +47,16 @@ function initializeDatabase() {
     status TEXT DEFAULT 'pending',
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (vehicle_id) REFERENCES vehicles (id)
-  )`);
+  )`, (err) => {
+    if (err) {
+      console.error('Error creating reservations table:', err);
+    } else {
+      console.log('Database tables initialized successfully');
+    }
+  });
+}
 
+function insertInitialVehicleData() {
   // Insert initial vehicle data
   const vehicleData = [
     {
